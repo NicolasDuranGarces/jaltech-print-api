@@ -102,8 +102,20 @@ complexity: ## Analyze code complexity
 	@echo "$(YELLOW)Maintainability Index:$(NC)"
 	radon mi app/ -nb
 
-docs-coverage: ## Check documentation coverage
-	interrogate app/ -vv
+docs-coverage: ## Check documentation coverage (80% minimum)
+	@echo "$(YELLOW)Checking documentation coverage...$(NC)"
+	interrogate app/ -vv --fail-under 80 \
+		--ignore-init-method \
+		--ignore-init-module \
+		--ignore-magic \
+		--ignore-module \
+		--ignore-private \
+		--ignore-property \
+		--ignore-semiprivate
+
+docs-style: ## Check docstring style (PEP 257 / Google style)
+	@echo "$(YELLOW)Checking docstring style...$(NC)"
+	pydocstyle app/ --convention=google
 
 # =============================================================================
 # Pre-commit
@@ -127,7 +139,7 @@ benchmark: ## Run performance benchmarks
 
 check: lint format-check typecheck security ## Run all quality checks
 
-check-all: check security-deps complexity docs-coverage ## Run all checks including extras
+check-all: check security-deps complexity docs-coverage docs-style ## Run all checks including extras
 
 ci: check test-cov-xml ## Run all CI checks
 
