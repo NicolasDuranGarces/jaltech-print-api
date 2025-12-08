@@ -109,7 +109,7 @@ jobs:
             --ignore-magic \
             --ignore-module \
             --ignore-private \
-            --ignore-property \
+            --ignore-property-decorators \
             --ignore-semiprivate \
             --exclude app/__pycache__ \
             --generate-badge docs-badge.svg

@@ -110,7 +110,7 @@ docs-coverage: ## Check documentation coverage (80% minimum)
 		--ignore-magic \
 		--ignore-module \
 		--ignore-private \
-		--ignore-property \
+		--ignore-property-decorators \
 		--ignore-semiprivate
 
 docs-style: ## Check docstring style (PEP 257 / Google style)
