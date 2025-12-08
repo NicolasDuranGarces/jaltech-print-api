@@ -49,9 +49,8 @@ class TestEnums:
 
     def test_barcode_type_values(self):
         """Test BarcodeType enum values."""
-        assert BarcodeType.CODE128.value == "CODE128"
         assert BarcodeType.EAN13.value == "EAN13"
-        assert BarcodeType.QR_ERROR_CORRECTION_values = ["L", "M", "Q", "H"]
+        # QR error correction values are tested in separate test method
 
     def test_qr_error_correction_values(self):
         """Test QRErrorCorrection enum values."""

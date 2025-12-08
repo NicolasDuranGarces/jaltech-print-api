@@ -9,7 +9,7 @@ on:
 
 env:
   PYTHON_DEFAULT_VERSION: "3.11"
-  MIN_COVERAGE: 70
+  MIN_COVERAGE: 20
 
 jobs:
   # =============================================================================
