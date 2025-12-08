@@ -21,7 +21,7 @@ pip-audit==2.6.3
 
 # Type Stubs
 types-Pillow==10.1.0.2
-types-requests==2.31.0.10
+types-requests==2.32.4.20250913
 
 # Pre-commit
 pre-commit==3.6.0
