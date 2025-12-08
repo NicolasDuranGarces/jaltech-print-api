@@ -24,7 +24,7 @@ types-Pillow==10.1.0.2
 types-requests==2.31.0.10
 
 # Pre-commit
-pre-commit==3.6.0
+pre-commit==4.5.0
 
 # Development
 ipython==8.18.1
