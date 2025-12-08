@@ -90,6 +90,21 @@ typecheck: ## Run type checker (mypy)
 security: ## Run security scan (bandit)
 	bandit -r app/ -c pyproject.toml
 
+security-deps: ## Check dependencies for vulnerabilities
+	@echo "$(YELLOW)Running Safety check...$(NC)"
+	safety check || true
+	@echo "$(YELLOW)Running pip-audit...$(NC)"
+	pip-audit || true
+
+complexity: ## Analyze code complexity
+	@echo "$(YELLOW)Cyclomatic Complexity:$(NC)"
+	radon cc app/ -a -nb
+	@echo "$(YELLOW)Maintainability Index:$(NC)"
+	radon mi app/ -nb
+
+docs-coverage: ## Check documentation coverage
+	interrogate app/ -vv
+
 # =============================================================================
 # Pre-commit
 # =============================================================================
@@ -107,9 +122,16 @@ pre-commit-update: ## Update pre-commit hooks
 # All Quality Checks
 # =============================================================================
 
+benchmark: ## Run performance benchmarks
+	pytest tests/ --benchmark-only --benchmark-autosave || echo "No benchmark tests found"
+
 check: lint format-check typecheck security ## Run all quality checks
 
+check-all: check security-deps complexity docs-coverage ## Run all checks including extras
+
 ci: check test-cov-xml ## Run all CI checks
+
+ci-full: check-all test-cov-xml ## Run complete CI pipeline locally
 
 # =============================================================================
 # Cleaning
