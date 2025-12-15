@@ -11,7 +11,7 @@ coverage==7.3.2
 # Code Quality
 ruff==0.1.8
 mypy==1.7.1
-bandit==1.7.6
+bandit==1.9.2
 radon==6.0.1
 interrogate==1.5.0
 pydocstyle==6.3.0
